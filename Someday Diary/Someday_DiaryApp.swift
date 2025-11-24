@@ -1,17 +1,16 @@
-//
-//  Someday_DiaryApp.swift
-//  Someday Diary
-//
-//  Created by 우주먼지 on 11/19/25.
-//
-
 import SwiftUI
 
 @main
-struct Someday_DiaryApp: App {
+struct SomedayDiaryApp: App {
+    @State private var showSplash = true        // 스플래시 표시 여부
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if showSplash {
+                SplashView(isActive: $showSplash)   // ✅ 바인딩 넘김
+            } else {
+                ContentView()                      // 네가 쓰고 있는 메인 뷰
+            }
         }
     }
 }
